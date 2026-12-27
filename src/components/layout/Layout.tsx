@@ -13,11 +13,13 @@ import { CHAT_PLATFORMS, getSocialPlatforms } from "@/lib/community-platforms";
 export type { Lang } from "@/lib/locale";
 
 const THEME_STORAGE_KEY = "aosus-theme";
+const DICTIONARY_URL = "https://dictionary.aosus.org/";
 
 const NAV = {
   en: [
     { label: "Home", href: "/en" },
     { label: "Blog", href: "/en/blog" },
+    { label: "Dictionary", href: DICTIONARY_URL },
     { label: "Writing Contest", href: "/en/writing-contest" },
     { label: "Support Us", href: "/en/support-us" },
     { label: "Contact", href: "/en/contact-us" },
@@ -25,6 +27,7 @@ const NAV = {
   ar: [
     { label: "الرئيسية", href: "/" },
     { label: "المدونة", href: "/blog" },
+    { label: "معجم", href: DICTIONARY_URL },
     { label: "جائزة الكتابة", href: "/writing-contest" },
     { label: "ادعمنا", href: "/support-us" },
     { label: "اتصل بنا", href: "/contact-us" },
@@ -114,6 +117,7 @@ export default function Layout({ children, lang: langProp }: LayoutProps) {
   }, []);
 
   const navItems = NAV[lang];
+  const footerItems = navItems.filter((item) => item.href !== DICTIONARY_URL).slice(0, 4);
   const socialPlatforms = getSocialPlatforms(lang);
   const homeHref = getLocalizedPath(lang, "/");
   const supportHref = getLocalizedPath(lang, "/support-us");
@@ -349,7 +353,7 @@ export default function Layout({ children, lang: langProp }: LayoutProps) {
                 {lang === "ar" ? "روابط" : "Links"}
               </h4>
               <ul className="space-y-2">
-                {navItems.slice(0, 4).map((item) => (
+                {footerItems.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}

@@ -25,6 +25,16 @@ vi.mock("framer-motion", () => ({
 }));
 
 describe("Layout community navigation", () => {
+  it.each([
+    ["ar", "معجم"],
+    ["en", "Dictionary"],
+  ] as const)("links to the dictionary in the %s navigation", (lang, name) => {
+    render(<Layout lang={lang}>{() => <div>content</div>}</Layout>);
+    expect(
+      within(screen.getByRole("navigation")).getByRole("link", { name }),
+    ).toHaveAttribute("href", "https://dictionary.aosus.org/");
+  });
+
   it("renders chat and social platform groups in the footer", () => {
     const { container } = render(
       <Layout lang="en">{() => <div>content</div>}</Layout>,
